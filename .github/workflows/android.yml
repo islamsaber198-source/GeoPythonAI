@@ -35,12 +35,12 @@ jobs:
       - name: Extract project
         run: unzip -q "GeoPythonAI_Starter (1).zip" -d .
 
-      - name: Show extracted files
-        run: ls -la
+      - name: Fix Kotlin plugin conflict
+        run: |
+          sed -i '/id("org.jetbrains.kotlin.android")/d' GeoPythonAI/app/build.gradle.kts
 
       - name: Build APK
         run: |
-          find . -name gradlew -type f
           cd GeoPythonAI
           gradle assembleDebug
 
