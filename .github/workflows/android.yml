@@ -39,6 +39,10 @@ jobs:
         run: |
           sed -i '/id("org.jetbrains.kotlin.android")/d' GeoPythonAI/app/build.gradle.kts
 
+      - name: Fix Kotlin constant
+        run: |
+          sed -i 's/private const val SYSTEM_PROMPT/private val SYSTEM_PROMPT/' GeoPythonAI/app/src/main/java/com/geopythonai/app/ChatViewModel.kt
+
       - name: Build APK
         run: |
           cd GeoPythonAI
