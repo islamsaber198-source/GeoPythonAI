@@ -6,8 +6,7 @@ on:
   push:
     paths:
       - '.github/workflows/android.yml'
-      - 'GeoPythonAI/**'
-      - 'GeoPythonAI_Starter.zip'
+      - 'GeoPythonAI_Starter (1).zip'
 
 jobs:
   build:
@@ -34,10 +33,14 @@ jobs:
           gradle-version: '9.3.1'
 
       - name: Extract project
-        run: unzip -q GeoPythonAI_Starter.zip -d .
+        run: unzip -q "GeoPythonAI_Starter (1).zip" -d .
+
+      - name: Show extracted files
+        run: ls -la
 
       - name: Build APK
         run: |
+          find . -name gradlew -type f
           cd GeoPythonAI
           gradle assembleDebug
 
@@ -45,4 +48,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GeoPythonAI-APK
-          path: GeoPythonAI/app/build/outputs/apk/debug/app-debug.apk
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
